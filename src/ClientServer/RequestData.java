@@ -5,12 +5,12 @@ import java.util.List;
 
 public class RequestData implements Serializable {
     private InquiryManagerActions action;
-    private List<Object> parameters;
+    private Object[] parameters;
 
-    public RequestData(InquiryManagerActions action, List<Object>... parameters) {
+    public RequestData(InquiryManagerActions action, Object... parameters) {
         this.action = action;
-        for(List<Object> p :parameters)
-            this.parameters.add(p);
+        this.parameters = parameters;
+
     }
 
     public InquiryManagerActions getAction() {
@@ -21,11 +21,11 @@ public class RequestData implements Serializable {
         this.action = action;
     }
 
-    public List<Object> getParameters() {
+    public Object[] getParameters() {
         return parameters;
     }
 
-    public void setParameters(List<Object> parameters) {
+    public void setParameters(Object[] parameters) {
         this.parameters = parameters;
     }
 

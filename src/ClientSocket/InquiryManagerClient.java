@@ -5,6 +5,7 @@ import Data.*;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -31,12 +32,8 @@ public class InquiryManagerClient {
                     request = new RequestData(InquiryManagerActions.ALL_INQUIRY);
                     break;
                 case 2:
-                    List<Object> list = null;
-                    list.add(addInquiry());
-                    if (list == null)
-                        request = new RequestData(InquiryManagerActions.ADD_INQUIRY);
-                    else
-                        request = new RequestData(InquiryManagerActions.ADD_INQUIRY, list);
+                    Inquiry inquiry=addInquiry();
+                    request = new RequestData(InquiryManagerActions.ADD_INQUIRY, inquiry);
                     break;
                 default:
                     System.out.println("error - try again");
@@ -69,12 +66,12 @@ public class InquiryManagerClient {
     private void sendRequestToServer(RequestData request) throws IOException {
         ObjectOutputStream objectOutputStream=new ObjectOutputStream(connectToServer.getOutputStream());
         objectOutputStream.writeObject(request);
-        objectOutputStream.flush();
+        //objectOutputStream.flush();
     }
 
     private Inquiry addInquiry() {
         Inquiry inquiry = null;
-        while (inquiry != null) {
+        while (inquiry == null) {
             System.out.println("Please choose the type of inquiry:");
             System.out.println("1 - Question");
             System.out.println("2 - Request");
