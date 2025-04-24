@@ -1,6 +1,8 @@
 package ClientServer;
 
-public class ResponseData {
+import java.io.Serializable;
+
+public class ResponseData implements Serializable {
     private ResponseStatus status;
     String message;
     Object result;

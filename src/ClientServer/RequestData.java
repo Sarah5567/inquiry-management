@@ -1,8 +1,9 @@
 package ClientServer;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class RequestData {
+public class RequestData implements Serializable {
     private InquiryManagerActions action;
     private List<Object> parameters;
 
