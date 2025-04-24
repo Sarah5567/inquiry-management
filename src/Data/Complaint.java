@@ -16,25 +16,25 @@ public class Complaint extends  Inquiry{
         return ("Complaint:"+getCode());
     }
 
-    @Override
-    public String getFolderName() {return "Complaint";}
-
-    @Override
-    public String getFileName() {
-        return ""+code;
-    }
-
-    @Override
-    public String getData() {
-        return className+","+code+","+description+","+documentNames.toString()+","+creationDate+","+assignedBranch;
-    }
-
-    public void parseFromFile(List<String> values) {
-        description = values.get(2);
-        String[] value = values.get(3).split(" ");
-        for (String val : value) {
-            documentNames.add(val);
-        }
-        assignedBranch= values.get(5);
-    }
+//    @Override
+//    public String getFolderName() {return "Complaint";}
+//
+//    @Override
+//    public String getFileName() {
+//        return ""+code;
+//    }
+//
+//    @Override
+//    public String getData() {
+//        return className+","+code+","+description+","+documentNames.toString()+","+creationDate+","+assignedBranch;
+//    }
+//
+//    public void parseFromFile(List<String> values) {
+//        description = values.get(2);
+//        String[] value = values.get(3).split(" ");
+//        for (String val : value) {
+//            documentNames.add(val);
+//        }
+//        assignedBranch= values.get(5);
+//    }
 }

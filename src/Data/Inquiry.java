@@ -1,14 +1,14 @@
 package Data;
 
-import Business.InquiryManager;
-import HandleStoreFiles.IForSaving;
+//import Business.InquiryManager;
+//import HandleStoreFiles.IForSaving;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public abstract class Inquiry implements IForSaving {
+public abstract class Inquiry {
     protected  Integer code;
     protected String description;
     protected LocalDateTime creationDate;
@@ -17,7 +17,7 @@ public abstract class Inquiry implements IForSaving {
     Scanner scanner=new Scanner(System.in);
 
     public  Inquiry(){
-        code=InquiryManager.nextCodeVal++;
+        //code=InquiryManager.nextCodeVal++;
         creationDate=LocalDateTime.now();
         documentNames=new ArrayList<>();
         className=this.getClass().getName();
