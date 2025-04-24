@@ -2,11 +2,11 @@ package ClientServer;
 
 import java.util.List;
 
-public class Request {
+public class RequestData {
     private InquiryManagerActions action;
     private List<Object> parameters;
 
-    public Request(InquiryManagerActions action, List<Object>... parameters) {
+    public RequestData(InquiryManagerActions action, List<Object>... parameters) {
         this.action = action;
         for(List<Object> p :parameters)
             this.parameters.add(p);
