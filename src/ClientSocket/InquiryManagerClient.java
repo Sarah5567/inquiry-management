@@ -5,8 +5,6 @@ import Data.*;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class InquiryManagerClient {
@@ -42,10 +40,13 @@ public class InquiryManagerClient {
             if(request!=null){
                 try {
                     sendRequestToServer(request);
+                    System.out.println("after send");
                     response = ReceivingResponseFromServer();
                 } catch (IOException e) {
+                    e.printStackTrace();
                     response=new ResponseData(ResponseStatus.FAIL,e.getMessage(),e);
                 } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
                     response=new ResponseData(ResponseStatus.FAIL,e.getMessage(),e);
                 }finally {
                     System.out.println(response.getMessage());
@@ -57,17 +58,22 @@ public class InquiryManagerClient {
         }
 
     }
-
-    private ResponseData ReceivingResponseFromServer() throws IOException, ClassNotFoundException {
-        ObjectInputStream objectInputStream=new ObjectInputStream(connectToServer.getInputStream());
-        return (ResponseData) objectInputStream.readObject();
-    }
-
     private void sendRequestToServer(RequestData request) throws IOException {
         ObjectOutputStream objectOutputStream=new ObjectOutputStream(connectToServer.getOutputStream());
         objectOutputStream.writeObject(request);
-        //objectOutputStream.flush();
+        System.out.println("after send in func");
+        objectOutputStream.flush();
     }
+
+    private ResponseData ReceivingResponseFromServer() throws IOException, ClassNotFoundException {
+        ObjectInputStream objectInputStream=new ObjectInputStream(connectToServer.getInputStream());
+        ResponseData r = (ResponseData) objectInputStream.readObject();
+        System.out.println("after send in func");
+        objectInputStream.close();
+        return r;
+    }
+
+
 
     private Inquiry addInquiry() {
         Inquiry inquiry = null;
