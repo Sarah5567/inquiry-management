@@ -20,12 +20,15 @@ public class InquiryManagerClient {
     }
 
     public void execut() {
-        System.out.println("Press 1 to view Inquiry, 2 to add a Inquiry, 3 to finish...");
+        System.out.println("0-test,Press 1 to view Inquiry, 2 to add a Inquiry, 3 to finish...");
         int choose = scanner.nextInt();
         while (choose != 3) {
             RequestData request=null;
             ResponseData response=null;
             switch (choose) {
+                case 0:
+                    request=new RequestData(InquiryManagerActions.TEST);
+                    break;
                 case 1:
                     request = new RequestData(InquiryManagerActions.ALL_INQUIRY);
                     break;
@@ -62,7 +65,7 @@ public class InquiryManagerClient {
         ObjectOutputStream objectOutputStream=new ObjectOutputStream(connectToServer.getOutputStream());
         objectOutputStream.writeObject(request);
         System.out.println("after send in func");
-        objectOutputStream.flush();
+        //objectOutputStream.flush();
     }
 
     private ResponseData ReceivingResponseFromServer() throws IOException, ClassNotFoundException {
