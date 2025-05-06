@@ -2,11 +2,9 @@ package ClientSocket;
 
 import ClientServer.*;
 import Data.*;
-
 import java.io.*;
 import java.net.Socket;
 import java.util.Scanner;
-
 public class InquiryManagerClient {
     private Socket connectToServer;
     Scanner scanner = new Scanner(System.in);
@@ -72,7 +70,7 @@ public class InquiryManagerClient {
         ObjectInputStream objectInputStream=new ObjectInputStream(connectToServer.getInputStream());
         ResponseData r = (ResponseData) objectInputStream.readObject();
         System.out.println("after send in func");
-        objectInputStream.close();
+        //objectInputStream.close();
         return r;
     }
 
@@ -102,6 +100,4 @@ public class InquiryManagerClient {
         }
         return inquiry;
     }
-
-
 }
