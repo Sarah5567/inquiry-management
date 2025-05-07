@@ -15,6 +15,8 @@ public abstract class Inquiry implements Serializable {
     protected LocalDateTime creationDate;
     protected List<String> documentNames;
     protected  String className;
+    private static final long serialVersionUID = 1234567L;
+
 
 
     public  Inquiry(){

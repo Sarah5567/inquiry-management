@@ -7,7 +7,8 @@ import java.net.Socket;
 import java.util.Scanner;
 public class InquiryManagerClient {
     private Socket connectToServer;
-    Scanner scanner = new Scanner(System.in);
+    Scanner myScanner = new Scanner(System.in);   // Scanner myScanner2 = new Scanner(System.in);
+
 
     public InquiryManagerClient(String host,int port) {
         try {
@@ -19,18 +20,18 @@ public class InquiryManagerClient {
 
     public void execut() {
         System.out.println("0-test,Press 1 to view Inquiry, 2 to add a Inquiry, 3 to finish...");
-        int choose = scanner.nextInt();
-        while (choose != 3) {
+        String choose = myScanner.nextLine();
+        while (!choose.equals("3")) {
             RequestData request=null;
             ResponseData response=null;
             switch (choose) {
-                case 0:
+                case "0":
                     request=new RequestData(InquiryManagerActions.TEST);
                     break;
-                case 1:
+                case "1":
                     request = new RequestData(InquiryManagerActions.ALL_INQUIRY);
                     break;
-                case 2:
+                case "2":
                     Inquiry inquiry=addInquiry();
                     request = new RequestData(InquiryManagerActions.ADD_INQUIRY, inquiry);
                     break;
@@ -54,8 +55,11 @@ public class InquiryManagerClient {
                     System.out.println(response.getResult());
                 }
             }
+            Scanner s=new Scanner(System.in);
             System.out.println("Press 1 to view Inquiry, 2 to add a Inquiry, 3 to finish...");
-            choose = scanner.nextInt();
+            choose =s.nextLine();
+
+
         }
 
     }
@@ -83,15 +87,15 @@ public class InquiryManagerClient {
             System.out.println("1 - Question");
             System.out.println("2 - Request");
             System.out.println("3 - Complaint");
-            int choose = scanner.nextInt();
+            String choose = myScanner.nextLine();
             switch (choose) {
-                case 1:
+                case "1":
                     inquiry = new Question();
                     break;
-                case 2:
+                case "2":
                     inquiry = new Request();
                     break;
-                case 3:
+                case "3":
                     inquiry = new Complaint();
                 default:
                     System.out.println("error , try again");
