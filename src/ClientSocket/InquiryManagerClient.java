@@ -1,5 +1,4 @@
 package ClientSocket;
-
 import ClientServer.*;
 import Data.*;
 import java.io.*;
@@ -7,9 +6,7 @@ import java.net.Socket;
 import java.util.Scanner;
 public class InquiryManagerClient {
     private Socket connectToServer;
-    Scanner myScanner = new Scanner(System.in);   // Scanner myScanner2 = new Scanner(System.in);
-
-
+    Scanner myScanner = new Scanner(System.in);
     public InquiryManagerClient(String host,int port) {
         try {
             connectToServer = new Socket(host, port);
@@ -21,7 +18,7 @@ public class InquiryManagerClient {
     public void execut() {
         System.out.println("0-test,Press 1 to view Inquiry, 2 to add a Inquiry, 3 to finish...");
         String choose = myScanner.nextLine();
-        while (!choose.equals("3")) {
+      //  while (!choose.equals("3")) {
             RequestData request=null;
             ResponseData response=null;
             switch (choose) {
@@ -31,9 +28,9 @@ public class InquiryManagerClient {
                 case "1":
                     request = new RequestData(InquiryManagerActions.ALL_INQUIRY);
                     break;
-                case "2":
+                case "2":{
                     Inquiry inquiry=addInquiry();
-                    request = new RequestData(InquiryManagerActions.ADD_INQUIRY, inquiry);
+                    request = new RequestData(InquiryManagerActions.ADD_INQUIRY, inquiry);}
                     break;
                 default:
                     System.out.println("error - try again");
@@ -55,26 +52,25 @@ public class InquiryManagerClient {
                     System.out.println(response.getResult());
                 }
             }
-            Scanner s=new Scanner(System.in);
-            System.out.println("Press 1 to view Inquiry, 2 to add a Inquiry, 3 to finish...");
-            choose =s.nextLine();
 
+        //    System.out.println("Press 1 to view Inquiry, 2 to add a Inquiry, 3 to finish...");
+       //     choose =myScanner.nextLine();
 
-        }
+       // }
 
     }
     private void sendRequestToServer(RequestData request) throws IOException {
         ObjectOutputStream objectOutputStream=new ObjectOutputStream(connectToServer.getOutputStream());
         objectOutputStream.writeObject(request);
         System.out.println("after send in func");
-        //objectOutputStream.flush();
+        objectOutputStream.flush();
     }
 
     private ResponseData ReceivingResponseFromServer() throws IOException, ClassNotFoundException {
         ObjectInputStream objectInputStream=new ObjectInputStream(connectToServer.getInputStream());
         ResponseData r = (ResponseData) objectInputStream.readObject();
         System.out.println("after send in func");
-        //objectInputStream.close();
+        objectInputStream.close();
         return r;
     }
 
