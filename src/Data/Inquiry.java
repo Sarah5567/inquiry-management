@@ -16,6 +16,8 @@ public abstract class Inquiry implements Serializable {
     protected List<String> documentNames;
     protected  String className;
    private static final long serialVersionUID = 1234567L;
+   private transient Scanner scanner=new Scanner(System.in);
+
 
 
 
@@ -52,7 +54,6 @@ public abstract class Inquiry implements Serializable {
 
 
     public  void fillDataByUser(){
-        Scanner scanner=new Scanner(System.in);
         System.out.println("insert description");
         String des=scanner.nextLine();
         this.description=des;
@@ -67,7 +68,7 @@ public abstract class Inquiry implements Serializable {
             ans=scanner.nextLine();
             System.out.println("enter the name of the document to attach.");
         }
-        scanner.close();
+        //scanner.close();
     }
 
     public String handling(){
