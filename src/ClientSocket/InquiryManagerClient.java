@@ -93,6 +93,7 @@ public class InquiryManagerClient {
                     break;
                 case "3":
                     inquiry = new Complaint();
+                    break;
                 default:
                     System.out.println("error , try again");
                     break;
