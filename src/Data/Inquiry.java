@@ -1,8 +1,5 @@
 package Data;
 
-//import Business.InquiryManager;
-//import HandleStoreFiles.IForSaving;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -15,19 +12,19 @@ public abstract class Inquiry implements Serializable {
     protected LocalDateTime creationDate;
     protected List<String> documentNames;
     protected  String className;
-   private static final long serialVersionUID = 1234567L;
-   private transient Scanner scanner=new Scanner(System.in);
-
-
+    protected InquiryStaus status;
+    protected int representativeID;
+    private static final long serialVersionUID = 1234567L;
+    private transient Scanner scanner=new Scanner(System.in);
 
 
     public  Inquiry(){
-        //code=InquiryManager.nextCodeVal++;
         creationDate=LocalDateTime.now();
         documentNames=new ArrayList<>();
         className=this.getClass().getName();
         fillDataByUser();
     }
+
     public Integer getCode() {
         return code;
     }
@@ -52,6 +49,21 @@ public abstract class Inquiry implements Serializable {
         this.creationDate = creationDate;
     }
 
+    public InquiryStaus getStatus() {
+        return status;
+    }
+
+    public void setStatus(InquiryStaus status) {
+        this.status = status;
+    }
+
+    public int getRepresentativeID() {
+        return representativeID;
+    }
+
+    public void setRepresentativeID(int representativeID) {
+        this.representativeID = representativeID;
+    }
 
     public  void fillDataByUser(){
         System.out.println("insert description");
@@ -68,7 +80,6 @@ public abstract class Inquiry implements Serializable {
             ans=scanner.nextLine();
             System.out.println("enter the name of the document to attach.");
         }
-        //scanner.close();
     }
 
     public String handling(){
