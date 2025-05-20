@@ -22,7 +22,8 @@ public class InquiryManagerClient {
         System.out.println(" 2 to add a Inquiry");
         System.out.println(" 3 to ReturnRepresentativeByInquiryId ");
         System.out.println("4 to getAllRepresentatives");
-        System.out.println("5 to finish...");
+        System.out.println("5 to return inquiry status");
+        System.out.println("6 to finish...");
         String choose = myScanner.nextLine();
         //  while (!choose.equals("3")) {
             RequestData request=null;
@@ -55,6 +56,13 @@ public class InquiryManagerClient {
                         activeRepresentative= (Map<Integer, Inquiry>) request.getParameters()[0];
                     }
                     printAllactiveRepresentatives(activeRepresentative);
+                    break;
+                }
+                case "5":{
+                    System.out.println("inset ID of inquiry");
+                    int id =myScanner.nextInt();
+                    myScanner.nextLine();
+                    request=new RequestData(InquiryManagerActions.RETURN_INQUIRY_STATUS,id);
                     break;
                 }
                 default:
