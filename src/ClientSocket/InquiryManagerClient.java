@@ -23,7 +23,8 @@ public class InquiryManagerClient {
         System.out.println(" 3 to ReturnRepresentativeByInquiryId ");
         System.out.println("4 to getAllRepresentatives");
         System.out.println("5 to return inquiry status");
-        System.out.println("6 to finish...");
+        System.out.println("6 to get count of inquiries in month...");
+        System.out.println("7 to finish...");
         String choose = myScanner.nextLine();
         //  while (!choose.equals("3")) {
             RequestData request=null;
@@ -63,6 +64,16 @@ public class InquiryManagerClient {
                     int id =myScanner.nextInt();
                     myScanner.nextLine();
                     request=new RequestData(InquiryManagerActions.RETURN_INQUIRY_STATUS,id);
+                    break;
+                }
+                case "6":{
+                    System.out.println("inset year");
+                    int year =myScanner.nextInt();
+                    myScanner.nextLine();
+                    System.out.println("inset month");
+                    int month =myScanner.nextInt();
+                    myScanner.nextLine();
+                    request=new RequestData(InquiryManagerActions.RETURN_INQUIRIES_IN_MONTH,year,month);
                     break;
                 }
                 default:
