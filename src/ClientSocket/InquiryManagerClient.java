@@ -37,6 +37,9 @@ public class InquiryManagerClient {
                     int id =myScanner.nextInt();
                     myScanner.nextLine();
                     request=new RequestData(InquiryManagerActions.RETURN_REPRESENTATIVE_BY_INQUIRYID,id);
+                    if (request.getParameters()==null)
+                        System.out.println("this inquiry Id is not exits");
+                    System.out.println("representative id is: "+request.getParameters()[0]);
                     break;
                 }
                 default:
