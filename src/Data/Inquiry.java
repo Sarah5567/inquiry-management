@@ -22,6 +22,7 @@ public abstract class Inquiry implements Serializable {
         creationDate=LocalDateTime.now();
         documentNames=new ArrayList<>();
         className=this.getClass().getName();
+        status = InquiryStaus.OPEN;
         fillDataByUser();
     }
 
