@@ -16,7 +16,7 @@ public class InquiryManagerClient {
     }
 
     public void execut() {
-        System.out.println("0-test,Press 1 to view Inquiry, 2 to add a Inquiry, 3 to ReturnRepresentativeByInquiryId ,4 to finish...");
+        System.out.println("0-test,Press 1 to view Inquiry, 2 to add a Inquiry, 3 to ReturnRepresentativeByInquiryId ,4 to getInquiryStatus, 5 to finish...");
         String choose = myScanner.nextLine();
       //  while (!choose.equals("3")) {
             RequestData request=null;
@@ -37,6 +37,16 @@ public class InquiryManagerClient {
                     int id =myScanner.nextInt();
                     myScanner.nextLine();
                     request=new RequestData(InquiryManagerActions.RETURN_REPRESENTATIVE_BY_INQUIRYID,id);
+                    if (request.getParameters()==null)
+                        System.out.println("this inquiry Id is not exits");
+                    System.out.println("representative id is: "+request.getParameters()[0]);
+                    break;
+                }
+                case "4":{
+                    System.out.println("inset ID of inquiry");
+                    int id =myScanner.nextInt();
+                    myScanner.nextLine();
+                    request=new RequestData(InquiryManagerActions.RETURN_INQUIRY_STATUS,id);
                     break;
                 }
                 default:
